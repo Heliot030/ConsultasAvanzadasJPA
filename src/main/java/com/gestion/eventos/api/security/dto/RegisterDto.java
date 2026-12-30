@@ -28,5 +28,5 @@ public class RegisterDto {
     @NotBlank(message = "El nombre no puede estar vacio")
     private String name;
     //si no llegan roleas nosotros lo creamos
-    private Set<String> role;
+    private Set<String> roles;
 }

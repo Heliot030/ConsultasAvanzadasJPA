@@ -1,4 +1,4 @@
-package com.gestion.eventos.api.security.dto.controller;
+package com.gestion.eventos.api.security.controller;
 
 import com.gestion.eventos.api.domain.User;
 import com.gestion.eventos.api.security.dto.JwtAuthResponseDto;

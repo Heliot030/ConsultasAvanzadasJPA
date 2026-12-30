@@ -2,6 +2,7 @@ package com.gestion.eventos.api.mapper;
 
 import com.gestion.eventos.api.domain.Role;
 import com.gestion.eventos.api.domain.User;
+import com.gestion.eventos.api.exception.ResourceNotFoundException;
 import com.gestion.eventos.api.security.dto.RegisterDto;
 import com.gestion.eventos.api.repository.RoleRepository;
 import org.mapstruct.Mapper;
@@ -32,7 +33,7 @@ public abstract class UserMapper {
             return  roleRepository.findByName("ROLE_USER")
                     .map(Collections :: singleton)
                     .orElseThrow(
-                            () -> new RuntimeException("Errror ROLE_USER  no encontrado" +
+                            () -> new ResourceNotFoundException("Errror ROLE_USER  no encontrado" +
                                     "asegurarse que exista ROLE_USER")
                     );
         }
@@ -40,7 +41,7 @@ public abstract class UserMapper {
         return rolesNames.stream()
                 .map(
                         rolesName -> roleRepository.findByName(rolesName)
-                                .orElseThrow(()->new RuntimeException("Error encontara el rol "
+                                .orElseThrow(()->new ResourceNotFoundException("Error encontara el rol "
                                                 + rolesName)))
                                 .collect(Collectors.toSet());
     }
