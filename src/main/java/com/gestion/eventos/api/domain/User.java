@@ -27,6 +27,23 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "role_id", referencedColumnName = "id")
     )
     private Set<Role> roles = new HashSet<>();
+
+    @ManyToMany(fetch = FetchType.LAZY,cascade = {CascadeType.PERSIST,CascadeType.MERGE})
+    @JoinTable(
+            name = "user_attended_events",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "event_id")
+    )
+    private Set<Event> eveattendeEvents = new HashSet<>();
+
+    public void  addAttendedEvent(Event event){
+        this.eveattendeEvents.add(event);
+         event.getAttendedUsers().add(this);
+    }
+    public void removeAttendedEvent(Event event) {
+        this.eveattendeEvents.remove(event);
+        event.getAttendedUsers().remove(this);
+    }
 }
 
 
