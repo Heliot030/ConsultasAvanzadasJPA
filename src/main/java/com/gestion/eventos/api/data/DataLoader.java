@@ -1,8 +1,11 @@
 package com.gestion.eventos.api.data;
 
+import com.gestion.eventos.api.domain.Category;
 import com.gestion.eventos.api.domain.Role;
 import com.gestion.eventos.api.domain.User;
+import com.gestion.eventos.api.repository.CategoryRespository;
 import com.gestion.eventos.api.repository.RoleRepository;
+import com.gestion.eventos.api.repository.SpeakerRepository;
 import com.gestion.eventos.api.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
@@ -20,6 +23,8 @@ public class DataLoader implements CommandLineRunner {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
+    private final CategoryRespository categoryRespository;
+    private final SpeakerRepository speakerRepository;
 
     @Override
     @Transactional
@@ -71,6 +76,29 @@ public class DataLoader implements CommandLineRunner {
             System.out.println("Usuario 'user' creado.");
         }
 
+     //--- 4. Crear y Guardar Categorías si no existen ---
+        if (!categoryRespository.existsByName("Conferencia")) {
+            Category conferencia = new Category(null, "Conferencia", "Eventos de gran escala con múltiples oradores.");
+            categoryRespository.save(conferencia);
+        }
+        if (!categoryRespository.existsByName("Taller")) {
+            Category taller = new Category(null, "Taller", "Eventos interactivos y prácticos.");
+            categoryRespository.save(taller);
+        }
+        if (!categoryRespository.existsByName("Webinar")) {
+            Category webinar = new Category(null, "Webinar", "Seminarios online en vivo.");
+            categoryRespository.save(webinar);
+        }
+
+        // --- 5. Crear y Guardar Oradores si no existen ---
+        if (!speakerRepository.existsByEmail("john.doe@example.com")) {
+            User.Speaker john = new User.Speaker(null, "John Doe", "john.doe@example.com", "Experto en desarrollo de software.", new HashSet<>());
+            speakerRepository.save(john);
+        }
+        if (!speakerRepository.existsByEmail("jane.smith@example.com")) {
+            User.Speaker jane = new User.Speaker(null, "Jane Smith", "jane.smith@example.com", "Especialista en marketing digital.", new HashSet<>());
+            speakerRepository.save(jane);
+        }
     }
 }
 

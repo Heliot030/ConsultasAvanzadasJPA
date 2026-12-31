@@ -1,12 +1,7 @@
-package com.gestion.eventos.api.dto;
+package com.gestion.eventos.api.domain;
 
-import com.gestion.eventos.api.domain.Event;
-import io.jsonwebtoken.security.MacAlgorithm;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -17,15 +12,24 @@ import java.util.Set;
 @Entity
 @Table(name = "speakers")
 public class Speaker {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(nullable = false)
-    private String nombre;
+    private String name;
+
     @Column(nullable = false, unique = true)
     private String email;
+
     private String bio;
 
     @ManyToMany(mappedBy = "speakers")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Set<Event> events = new HashSet<>();
 }
+
+
+

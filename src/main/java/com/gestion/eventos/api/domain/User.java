@@ -1,12 +1,14 @@
 package com.gestion.eventos.api.domain;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
 
-@Data
+@Getter
+@Setter
+@ToString(exclude = {"roles", "attendedEvents"})
 @Entity
 @Table(name = "users")
 public class User {
@@ -20,7 +22,7 @@ public class User {
     private String email;
     private String password;
 
-    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
             name = "users_roles",
             joinColumns = @JoinColumn(name = "user_id", referencedColumnName = "id"),
@@ -28,34 +30,55 @@ public class User {
     )
     private Set<Role> roles = new HashSet<>();
 
-    @ManyToMany(fetch = FetchType.LAZY,cascade = {CascadeType.PERSIST,CascadeType.MERGE})
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
             name = "user_attended_events",
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "event_id")
     )
-    private Set<Event> eveattendeEvents = new HashSet<>();
+    private Set<Event> attendedEvents = new HashSet<>();
 
-    public void  addAttendedEvent(Event event){
-        this.eveattendeEvents.add(event);
-         event.getAttendedUsers().add(this);
+    public void addAttendedEvent(Event event) {
+        this.attendedEvents.add(event);
+        event.getAttendedUsers().add(this);
     }
+
     public void removeAttendedEvent(Event event) {
-        this.eveattendeEvents.remove(event);
+        this.attendedEvents.remove(event);
         event.getAttendedUsers().remove(this);
     }
+
+    @Data
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Entity
+    @Table(name = "categories")
+    public static class Category {
+        @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private Long id;
+        @Column(unique = false,updatable = true)
+        private String name;
+        @Column(length = 500)
+        private String descripcion;
+
+         }
+
+    @Data
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Entity
+    @Table(name = "speakers")
+    public static class Speaker {
+        @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private Long id;
+
+        @Column(nullable = false)
+        private String name;
+        @Column(nullable = false, unique = true)
+        private String email;
+        private String bio;
+
+        @ManyToMany(mappedBy = "speakers")
+        private Set<Event> events = new HashSet<>();
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,7 +1,5 @@
 package com.gestion.eventos.api.domain;
 
-import com.gestion.eventos.api.dto.Category;
-import com.gestion.eventos.api.dto.Speaker;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -30,21 +28,21 @@ public class Event {
             joinColumns= @JoinColumn(name = "event_id"),
             inverseJoinColumns= @JoinColumn(name = "speakers_id")
     )
-    private Set<Speaker> speakers = new HashSet<>();
+    private Set<User.Speaker> speakers = new HashSet<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id",nullable = false)
-    private Category category;
+    private User.Category category;
 
-    @ManyToMany(mappedBy="attendeEvents", fetch=FetchType.LAZY)
+    @ManyToMany(mappedBy="attendedEvents", fetch=FetchType.LAZY)
     private Set<User> attendedUsers = new HashSet<>();
 
 
-    public void  addSpeaker(Speaker speaker ){
+    public void  addSpeaker(User.Speaker speaker ){
         this.speakers.add(speaker);
         speaker.getEvents().add(this);
     }
-    public void removeSpeajer(Speaker speaker) {
+    public void removeSpeajer(User.Speaker speaker) {
         this.speakers.remove(speaker);
         speaker.getEvents().remove(this);
     }
