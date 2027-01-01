@@ -8,7 +8,7 @@ import java.util.Set;
 
 @Getter
 @Setter
-@ToString(exclude = {"roles", "attendedEvents"})
+@ToString
 @Entity
 @Table(name = "users")
 public class User {
@@ -28,6 +28,7 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id", referencedColumnName = "id"),
             inverseJoinColumns = @JoinColumn(name = "role_id", referencedColumnName = "id")
     )
+    @ToString.Exclude
     private Set<Role> roles = new HashSet<>();
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
@@ -36,6 +37,8 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "event_id")
     )
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Set<Event> attendedEvents = new HashSet<>();
 
     public void addAttendedEvent(Event event) {
@@ -46,39 +49,5 @@ public class User {
     public void removeAttendedEvent(Event event) {
         this.attendedEvents.remove(event);
         event.getAttendedUsers().remove(this);
-    }
-
-    @Data
-    @AllArgsConstructor
-    @NoArgsConstructor
-    @Entity
-    @Table(name = "categories")
-    public static class Category {
-        @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Long id;
-        @Column(unique = false,updatable = true)
-        private String name;
-        @Column(length = 500)
-        private String descripcion;
-
-         }
-
-    @Data
-    @AllArgsConstructor
-    @NoArgsConstructor
-    @Entity
-    @Table(name = "speakers")
-    public static class Speaker {
-        @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Long id;
-
-        @Column(nullable = false)
-        private String name;
-        @Column(nullable = false, unique = true)
-        private String email;
-        private String bio;
-
-        @ManyToMany(mappedBy = "speakers")
-        private Set<Event> events = new HashSet<>();
     }
 }

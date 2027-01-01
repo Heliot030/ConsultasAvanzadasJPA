@@ -1,10 +1,9 @@
 package com.gestion.eventos.api.dto;
 
-import com.gestion.eventos.api.repository.EventSummaryDto;
+import lombok.Data;
 
-import java.time.LocalDate;
 import java.util.List;
-
+@Data
 public class UserResponseDto {
     private String id;
     private String name;

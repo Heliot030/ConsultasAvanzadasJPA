@@ -11,6 +11,6 @@ import java.util.Optional;
 @Repository
 public interface CategoryRespository extends JpaRepository<Category, Long>{
 
-     Optional<User.Category> findByName(String name);
+     Optional<Category> findByName(String name);
      boolean existsByName(String name);
 }

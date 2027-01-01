@@ -2,6 +2,8 @@ package com.gestion.eventos.api.domain;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 import java.time.LocalDate;
 import java.util.HashSet;
@@ -9,10 +11,11 @@ import java.util.Set;
 
 @Data
 @Entity
-@Table(name = "events" )
+@Table(name = "events")
 public class Event {
 
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
@@ -25,24 +28,28 @@ public class Event {
     @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
             name = "event_speakers",
-            joinColumns= @JoinColumn(name = "event_id"),
-            inverseJoinColumns= @JoinColumn(name = "speakers_id")
+            joinColumns = @JoinColumn(name = "event_id"),
+            inverseJoinColumns = @JoinColumn(name = "speakers_id")
     )
-    private Set<User.Speaker> speakers = new HashSet<>();
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private Set<Speaker> speakers = new HashSet<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id",nullable = false)
-    private User.Category category;
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
 
-    @ManyToMany(mappedBy="attendedEvents", fetch=FetchType.LAZY)
+    @ManyToMany(mappedBy = "attendedEvents", fetch = FetchType.LAZY)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Set<User> attendedUsers = new HashSet<>();
 
-
-    public void  addSpeaker(User.Speaker speaker ){
+    public void addSpeaker(Speaker speaker) {
         this.speakers.add(speaker);
         speaker.getEvents().add(this);
     }
-    public void removeSpeajer(User.Speaker speaker) {
+
+    public void removeSpeaker(Speaker speaker) {
         this.speakers.remove(speaker);
         speaker.getEvents().remove(this);
     }

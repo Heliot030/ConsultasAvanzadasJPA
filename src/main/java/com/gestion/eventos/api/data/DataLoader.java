@@ -2,6 +2,7 @@ package com.gestion.eventos.api.data;
 
 import com.gestion.eventos.api.domain.Category;
 import com.gestion.eventos.api.domain.Role;
+import com.gestion.eventos.api.domain.Speaker;
 import com.gestion.eventos.api.domain.User;
 import com.gestion.eventos.api.repository.CategoryRespository;
 import com.gestion.eventos.api.repository.RoleRepository;
@@ -92,11 +93,11 @@ public class DataLoader implements CommandLineRunner {
 
         // --- 5. Crear y Guardar Oradores si no existen ---
         if (!speakerRepository.existsByEmail("john.doe@example.com")) {
-            User.Speaker john = new User.Speaker(null, "John Doe", "john.doe@example.com", "Experto en desarrollo de software.", new HashSet<>());
+            Speaker john = new Speaker(null, "John Doe", "john.doe@example.com", "Experto en desarrollo de software.", new HashSet<>());
             speakerRepository.save(john);
         }
         if (!speakerRepository.existsByEmail("jane.smith@example.com")) {
-            User.Speaker jane = new User.Speaker(null, "Jane Smith", "jane.smith@example.com", "Especialista en marketing digital.", new HashSet<>());
+            Speaker jane = new Speaker(null, "Jane Smith", "jane.smith@example.com", "Especialista en marketing digital.", new HashSet<>());
             speakerRepository.save(jane);
         }
     }
